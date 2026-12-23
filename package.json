@@ -1,0 +1,25 @@
+{
+  "name": "edge-icourse-color",
+  "version": "0.2.1",
+  "description": "给中国大学MOOC「测验与作业」列表按完成情况上色的 Edge 扩展",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test/all.js",
+    "debug": "node test/debug.js"
+  },
+  "keywords": [
+    "edge-extension",
+    "chrome-extension",
+    "mooc",
+    "icourse163"
+  ],
+  "author": "R0ttenwater",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

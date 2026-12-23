@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "MOOC 测验作业上色",
+  "version": "0.2.1",
+  "description": "给中国大学MOOC「测验与作业」列表上色：已完成/满分绿，不满分黄，未完成红；支持一键读取全部分数。",
+  "minimum_chrome_version": "111",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.icourse163.org/*",
+        "https://learn.icourse163.org/*",
+        "https://icourse163.org/*"
+      ],
+      "js": [
+        "src/main-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.icourse163.org/*",
+        "https://learn.icourse163.org/*",
+        "https://icourse163.org/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "css": [
+        "src/style.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

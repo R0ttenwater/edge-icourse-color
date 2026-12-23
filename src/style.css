@@ -1,0 +1,96 @@
+/* 条目底色：淡到能忽略，但扫一眼就能分辨 */
+.ic-green {
+  background: rgba(46, 160, 67, 0.1) !important;
+  box-shadow: inset 4px 0 0 0 rgba(46, 160, 67, 0.75) !important;
+  border-radius: 8px !important;
+}
+.ic-yellow {
+  background: rgba(212, 160, 23, 0.12) !important;
+  box-shadow: inset 4px 0 0 0 rgba(212, 160, 23, 0.8) !important;
+  border-radius: 8px !important;
+}
+.ic-red {
+  background: rgba(218, 54, 51, 0.1) !important;
+  box-shadow: inset 4px 0 0 0 rgba(218, 54, 51, 0.75) !important;
+  border-radius: 8px !important;
+}
+.ic-unknown {
+  /* 认不出来的不上色，但留个細边框方便诊断时数行 */
+  outline: 1px dashed rgba(0, 0, 0, 0.06) !important;
+}
+
+/* 面板 */
+#icolor-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  width: 232px;
+  font: 12px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #1f2328;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  user-select: none;
+}
+#icolor-panel .icp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #f6f8fa;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+#icolor-panel .icp-title {
+  font-weight: 600;
+}
+#icolor-panel .icp-toggle {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  color: #57606a;
+  padding: 0 2px;
+}
+#icolor-panel .icp-body {
+  padding: 8px 10px 10px;
+}
+#icolor-panel .icp-stats b {
+  font-weight: 700;
+}
+#icolor-panel .icp-stats .ic-g { color: #1a7f37; }
+#icolor-panel .icp-stats .ic-y { color: #9a6700; }
+#icolor-panel .icp-stats .ic-r { color: #cf222e; }
+#icolor-panel .icp-stats .ic-u { color: #6e7781; }
+#icolor-panel .icp-tip {
+  margin-top: 4px;
+  color: #6e7781;
+  font-size: 11px;
+  line-height: 1.5;
+}
+#icolor-panel .icp-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+#icolor-panel .icp-actions button {
+  flex: 1 1 auto;
+  min-width: 64px;
+  padding: 4px 6px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #24292f;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+}
+#icolor-panel .icp-actions button[data-act="auto"] {
+  border-color: rgba(47, 107, 255, 0.45);
+}
+#icolor-panel .icp-actions button:hover {
+  background: #f6f8fa;
+}
