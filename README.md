@@ -1,5 +1,7 @@
 # MOOC 测验作业上色（edge-icourse-color）
 
+[![test](https://github.com/R0ttenwater/edge-icourse-color/actions/workflows/test.yml/badge.svg)](https://github.com/R0ttenwater/edge-icourse-color/actions/workflows/test.yml)
+
 一个给中国大学 MOOC（`icourse163.org`）课程页「测验与作业」列表按完成情况上色的 Edge 扩展：给每个条目加淡色底 + 左侧色条，一眼看出哪些还没做。
 
 | 标记 | 含义 |
@@ -40,7 +42,7 @@
 
 ## 工作原理
 
-- `src/main-hook.js`（页面主世界，`document_start`）：给 `fetch` / `XMLHttpRequest` 打补丁，凡是页面自己拿到的响应都过一遍，按字段特征（标题 + 分数 / 状态）提取任务记录，也兼容旧的 DWR 回包；通过 `window.postMessage` 交给隔离世界。
+- `src/main-hook.js`（页面主世界，`document_start`）：给 `fetch` / `XMLHttpRequest` 打补丁，页面自己拿到的 JSON 响应（含 `text/plain` 等可解析的文本）都过一遍，按字段特征（标题 + 分数 / 状态）提取任务记录，也兼容旧的 DWR 回包；通过 `window.postMessage` 交给隔离世界。
 - `src/content.js`（隔离世界，`document_idle`）：识别条目头（优先 `button[data-assessment-toggle]` / `.learn-assessment-head`），按 `aria-controls="assessment-panel-<kind>-<id>"` 建立稳定身份，综合探针记录、展开详情、summary 结果、行内文字来判色。
 - **summary 接口**：列表数据本身不带分数，分数来自点开条目时平台请求的
   `/front-mooc-learn/api/learn/assessments/{quiz|homework}/{id}/summary`。
