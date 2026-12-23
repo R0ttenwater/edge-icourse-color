@@ -1,0 +1,13 @@
+# 依赖
+node_modules/
+
+# 打包产物与历史版本副本（发布时放 GitHub Releases）
+dist/
+stage/
+
+# 本地工具与日志
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
